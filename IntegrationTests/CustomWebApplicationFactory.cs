@@ -9,9 +9,9 @@ namespace IntegrationTests.Fixtures
 {
     public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
-        public const string TestConnectionString =
-            "Server=(localdb)\\mssqllocaldb; Database=CatalogDB_Test; Trusted_Connection=True;MultipleActiveResultSets=true";
-
+        public static readonly string TestConnectionString =
+            Environment.GetEnvironmentVariable("TEST_CONNECTION_STRING")
+            ?? "Server=(localdb)\\mssqllocaldb; Database=CatalogDB_Test; Trusted_Connection=True;MultipleActiveResultSets=true";
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.ConfigureServices(services =>
