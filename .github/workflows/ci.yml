@@ -71,4 +71,5 @@ jobs:
           dotnet test IntegrationTests/IntegrationTests.csproj
           --no-build
           --configuration Release
-          --logger "console; verbosity=detailed"
+          --logger "console;verbosity=detailed"
+
